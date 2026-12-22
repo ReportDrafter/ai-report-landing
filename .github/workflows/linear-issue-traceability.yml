@@ -1,0 +1,37 @@
+name: Linear Issue Traceability
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened, ready_for_review, converted_to_draft]
+
+permissions:
+  contents: read
+
+jobs:
+  linear-issue-traceability:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test issue ID validation
+        run: python3 -m unittest discover -s scripts -p 'test_linear_issue_policy.py'
+      - name: Check out the base branch policy
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base-policy
+          persist-credentials: false
+      - name: Validate PR title and source branch
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_HEAD: ${{ github.event.pull_request.head.ref }}
+        run: |
+          # The first PR introduces the policy. Later PRs use the base version.
+          if [ -f base-policy/scripts/check_linear_issue.py ]; then
+            python3 base-policy/scripts/check_linear_issue.py
+          else
+            python3 scripts/check_linear_issue.py
+          fi

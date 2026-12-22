@@ -1,6 +1,8 @@
 
 # Git integration policy
 
+- Require a Linear issue ID in the source branch and at the start of the PR title. Use the same ID in both, following [the workflow](docs/LINEAR_GITHUB_WORKFLOW.md).
+
 - Use the canonical checkout at `/Users/murat/Projects/ai-report-landing`. Keep one active checkout per repository and do not create worktrees without explicit user approval.
 - Start changes from an up-to-date `main` on a short-lived branch. Use `codex/` for Codex branches and a descriptive branch name for human contributors.
 - Validate changes before committing. Push the branch and open a pull request targeting `main`. Codex opens draft pull requests by default.
