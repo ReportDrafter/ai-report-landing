@@ -33,3 +33,11 @@ GitHub availability depends on the repository visibility and plan. If private
 repository protection is unavailable on the current plan, the workflow reports
 failures but GitHub cannot enforce the merge gate. Use a plan supporting private
 repository protection to make the check mandatory at merge time.
+
+## ReportDrafter setup
+
+Landing's existing `main` ruleset requires `linear-issue-traceability` alongside
+`landing-tests`. The workflow becomes available to all branches once this change
+is merged. GitHub currently rejects protection settings for the private App and
+Backend repositories on their plan. Once the plan supports private repository
+protection, add the same required check to each repository's `main` rules.
